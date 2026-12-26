@@ -1,7 +1,7 @@
 // Single definition of the browser bundle's composition. build.cjs signs and writes it;
 // browser tests evaluate the same string, so tests always run what a release ships.
 const fs=require('node:fs'),path=require('node:path');
-const modules=['src/filters.js','src/player.js','src/player-ui.js','src/playback-power.js','src/plots.js','src/watch-history.js','src/next-episode.js','src/playback-exit.js','src/recommendation-cache.js'];
+const modules=['src/filters.js','src/player.js','src/player-ui.js','src/player-progress.js','src/playback-power.js','src/plots.js','src/watch-history.js','src/next-episode.js','src/playback-exit.js','src/recommendation-cache.js'];
 function appBundle(root){
   const read=file=>fs.readFileSync(path.join(root,file),'utf8');
   const version=JSON.parse(read('package.json')).version;

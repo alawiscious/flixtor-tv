@@ -664,7 +664,7 @@
     function ready(){if(handoff)sourceHandoff();else{mount();if(explicitOriginal){showOriginal();if(location.hash==='#ftv-search')nativeSearch();}}}
     if(!preview&&!all.length&&!sourceTitle()&&!localShell){var done=false,observer,timer;function checkReady(force){refreshCards();if(!done&&(all.length||sourceTitle()||force)){done=true;clearTimeout(timer);if(observer)observer.disconnect();ready();}}if(window.MutationObserver){observer=new MutationObserver(function(){checkReady(false);});observer.observe(document.body,{childList:true,subtree:true});}timer=setTimeout(function(){checkReady(true);},4800);checkReady(false);}else ready();
   }
-  var playbackActive=false,playbackTimer=null,playerUI=null,playbackPower=null,nextEpisode=null,playbackExitAt=0,BACK_SETTLE_MS=700;
+  var playbackActive=false,playbackTimer=null,playerUI=null,playerProgress=null,playbackPower=null,nextEpisode=null,playbackExitAt=0,BACK_SETTLE_MS=700;
   function jwPlayer(){try{return typeof window.jwplayer==='function'?window.jwplayer('player'):null;}catch(_){return null;}}
   function playerVideo(){return document.querySelector('#player video, #playerwrapper video')||document.querySelector('video');}
   function inPlayer(target){var wrapper=document.getElementById('playerwrapper');return !!wrapper&&wrapper.contains(target);}
@@ -672,6 +672,7 @@
     if(nextEpisode){nextEpisode.destroy();nextEpisode=null;}
     if(playbackPower){playbackPower.destroy();playbackPower=null;}
     if(playerUI){playerUI.destroy();playerUI=null;}
+    if(playerProgress){playerProgress.destroy();playerProgress=null;}
     playbackActive=true;uncoverSource();
     if(host)host.style.display='none';
     if(dialog){dialog.remove();dialog=null;detailItem=null;}
@@ -684,6 +685,8 @@
     function enhance(){
       var wrapper=document.querySelector('#playerwrapper');if(wrapper&&!nextEpisode)nextEpisode=FTV_NEXT.attach(wrapper,readEpisodes);if(!playbackPower&&wrapper)playbackPower=FTV_PLAYBACK_POWER.attach(wrapper,function(){return typeof window.jwplayer==='function'?window.jwplayer('player'):null;});if(!playerUI&&wrapper)playerUI=FTV_PLAYER_UI.attach(wrapper,function(){return typeof window.jwplayer==='function'?window.jwplayer('player'):null;},function(){return nextEpisode;});
       var controlsRoot=document.getElementById('ftv-player-controls'),playerElement=document.querySelector('#player.jwplayer');if(controlsRoot&&playerElement&&controlsRoot.parentNode!==playerElement)playerElement.appendChild(controlsRoot);
+      if(!playerProgress&&wrapper)playerProgress=FTV_PLAYER_PROGRESS.attach(wrapper,function(){return document.querySelector('#player video, #playerwrapper video');});
+      var progressRoot=document.getElementById('ftv-player-progress');if(progressRoot&&playerElement&&progressRoot.parentNode!==playerElement)playerElement.appendChild(progressRoot);
       var audioPlayer=null;try{if(typeof window.jwplayer==='function')audioPlayer=window.jwplayer('player');}catch(_){}
       var video=document.querySelector('#player video, #playerwrapper video');
       if(video&&!videoStarted){videoStarted=true;FTV_PLAYER.setSound(audioPlayer,video,true);var idle=false;try{idle=!!audioPlayer&&typeof audioPlayer.play==='function'&&audioPlayer.getState()==='idle';}catch(_){}if(idle)audioPlayer.play();else{var promise=video.play();if(promise&&promise.catch)promise.catch(function(){});}}
@@ -703,6 +706,7 @@
     ['keyup','keypress'].forEach(function(type){window.addEventListener(type,function(e){if(playbackActive&&([13,37,38,39,40].indexOf(e.keyCode)!==-1||/^(Enter|ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(e.key))){e.preventDefault();e.stopImmediatePropagation();}},true);});
     window.addEventListener('keydown',function(e){
       if(!playbackActive)return;
+      if(playerProgress)playerProgress.show();
       if((e.keyCode===13||e.key==='Enter')&&e.repeat){e.preventDefault();e.stopImmediatePropagation();return;}
       if(playerUI&&playerUI.ownsFocus()&&playerUI.handleKey(e)){e.preventDefault();e.stopImmediatePropagation();return;}
       if(nextEpisode&&nextEpisode.handleKey(e)){e.preventDefault();e.stopImmediatePropagation();return;}
@@ -737,6 +741,7 @@
       function(){if(nextEpisode){var n=nextEpisode;nextEpisode=null;n.destroy();}},
       function(){if(playbackPower){var p=playbackPower;playbackPower=null;p.destroy();}},
       function(){if(playerUI){var u=playerUI;playerUI=null;u.destroy();}},
+      function(){if(playerProgress){var g=playerProgress;playerProgress=null;g.destroy();}},
       function(){document.documentElement.classList.remove('ftv-cinema');},
       function(){if(host)host.style.display='block';},
       function(){var title=sourceTitle();if(host&&title)showDetail(title,nav.querySelector('button'));},
