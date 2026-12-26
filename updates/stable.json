@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "bridge": 1,
-  "version": "0.4.3",
-  "path": "updates/releases/0.4.3.json",
-  "sha256": "374da2a5338aa3b747956deb02c5c83f22efd35541891041f93aa465eb4fe2f7",
-  "signature": "P+BFDEKN7zwYD5GZ4Whc16q54ZHfOTmAOZXChWHDTLjjgzsxQ8x53jBnj1KUX+zEAUKyLLlSYVr+DeQk+W25DOGmdbn0d9lhPSlrkPcJhvz4n7jmSccatuGCvF/wlVSYahrbZ/PPwdGbsVUygzQFWjG41bDQsLeVVo/4GnqMH6VeGhvzuGWNGVhWeYU6xY6JKLMq/2Pk2ICjjv4kndXER3NShqjUy0Nd7g4KxKVFPSOnBbGkHBNCa0R0YZwAA+nyhR+UM/z0XBVzAPxKdoOnbCMnqhENaoKfoQvyBFMinqYnk+jpru4k9v8Fw9uk7QoAqjXjQIRu1Q4VPW+7Q3gZag=="
+  "version": "0.4.4",
+  "path": "updates/releases/0.4.4.json",
+  "sha256": "162007ac12405b7be0487ea7f9efe1a0275d2645c81c363bfaa641419b4c2905",
+  "signature": "KwKNneMhPJOQCWBEIioQpFvKRp7Poc4gW16kSLUrZaZLCi4ctgSqaK53os8BRSWmPVMXlzKJ6lrQLf86z00fjxiAt8QzpL9E4W9JwIokKME6xB1L1xtkU1D2u+DKNhYPYMBCa7EITIDq29scSCQlwRzKh1yC31X3K6s1uJnjBl+f5T7+8nC43u9EwpL+MtcOwHSqybxC2QxOxLv+H9F22Y/79LMH6b7xeH36QpirPh1F0J3FnX1YBao0vu+RoCBQurLKHqhrHDd+Rro6u6CRKs9OMy6Pm03GsIn9wYX8Gy+ykbKV8SfNwUv/93XDF6y7S088idR2mbDqcE1pNPZDig=="
 }
